@@ -6,7 +6,7 @@ int main(void)
 
     printf("Please enter two integers: ");
     if (scanf("%d %d", &a, &b) == 2) {
-        printf("a = %d, b = %d\\n", a, b);
+        printf("a = %d, b = %d\n", a, b);
     }
 
     return 0;
