@@ -236,3 +236,47 @@ str[4] = 'E';
 - 用户尚未报告方法二代码已编译运行；只做了静态逻辑分析。
 - 新档案：notes/15_练习2-1方法二学习档案_2026-12-18.md；当前尝试代码：code/18_exercise_2-1_calculate_method2_attempt/main.c。
 - 方法一已完成；方法二学习中；练习 2-1 整体未完成；2.3「常量」未开始。
+
+## 2026-12-18 晚间续学记录：练习 2-1 方法二
+
+### 本轮新增学习证据
+
+| 检查内容 | 用户回答 | 结果与适用条件 |
+|---|---|---|
+| 16 位 unsigned short，x 从 1 倍增，达到 32768 后执行 x=x*2 | B：x 变为 0，循环结束 | 正确。赋值转换到 16 位 unsigned short 后按模 65536 得到 0 |
+| unsigned short 为 16 位、int 为 32 位时，x*2 的运算类型 | B：int | 正确。int 可表示 unsigned short 的全部值，因此整数提升为 int |
+| 上述条件下将 x*2 赋给 unsigned short result，结果 | B：0 | 正确。乘法先得到 int 65536，再转换为 16 位 unsigned short，结果为 0 |
+
+### 方法二代码状态修订
+
+此前档案曾记载方法二代码使用 int temp，且未报告运行结果。随后用户将 temp 改为 unsigned char，并报告本机重新运行输出 255。当前仓库代码应以最新用户提交为准，保留 unsigned char temp 版本，并将状态更新为：
+- 用户独立编写并修改；
+- 静态逻辑审查：在 unsigned char 为 8 位的常见环境中，算法可得到 255；
+- 用户报告本机运行输出 255；
+- 不是对所有 C 实现均可移植的通用算法；
+- 不能直接用于 unsigned short、unsigned int、unsigned long，更不能用有符号溢出来探测 signed 类型范围。
+
+### 当前精确接续点
+
+教师提出以下代码，题设 unsigned int 为 32 位：
+
+    unsigned int x = 1;
+    unsigned int temp;
+
+    while (x != 0)
+    {
+        temp = x;
+        x = x * 2;
+    }
+
+问题：循环结束时 temp 是多少？
+A. 2^30；B. 2^31；C. 2^32。
+
+用户尚未回答。下一次先批改该题，再继续讲解 unsigned int 的整数运算规则。不要跳到 2.3「常量」。
+
+### 必须保留的技术边界
+
+- unsigned short 在 int 能表示其全部值时会整数提升为 int；在 int 无法表示其全部值时，提升结果可能为 unsigned int。
+- unsigned int 不会像低等级小整数类型那样提升为 int；与 int 运算时按通常算术转换规则处理。
+- 无符号整数运算结果按模 UINT_MAX+1（或对应类型的最大值加一）确定。只有在题设明确为 32 个值位时，才将模数写成 2^32。
+- 计算表达式的类型与赋值目标类型必须分开分析。
