@@ -294,3 +294,36 @@
 当前待答题：假设 unsigned int 有 32 个值位，执行 x 从 1 开始不断乘 2、直到 x 回绕为 0 的循环，循环结束时 temp 是 2^30、2^31 还是 2^32？用户尚未作答。
 
 方法二的 unsigned char 代码状态同时更新：用户将 temp 改为 unsigned char，报告本机输出 255。具体适用条件和不可移植性见 notes/16 与 code/18。
+
+## 2026-12-18 晚间续学追加：unsigned short 方法二
+
+## 2026-12-18 晚间续学追加：unsigned short 方法二
+
+### 答题记录
+
+本轮用户正确回答：
+1. 在 unsigned short 为 16 位、int 为 32 位的题设下，x=32768 的倍增循环最终赋值回绕为 0，循环停止。
+2. x*2 的运算类型为 int。
+3. 将表达式结果 65536 赋给 unsigned short 后，目标变量值为 0。
+4. x=40000 时，x*2 在 int 中得到 80000。
+5. 将 80000 赋给 int y，y 最终为 80000。
+6. 将 80000 赋给 16 位 unsigned short y，y 最终为 14464。
+
+这些答案显示用户能够区分表达式求值类型、表达式数值和赋值转换结果。
+
+### 用户代码与教师修订
+
+用户独立提交 unsigned short 倍增程序，使用 x 保存当前倍增值、result 保存每轮旧值，循环退出后计算 result*2-1。题设 unsigned short=16 位、int=32 位时，算法得到 65535。
+
+代码审查发现 printf("%u", result) 与整数提升后的参数类型不匹配；已建议改为 printf("%hu", result)。需要明确：%hu 对应 unsigned short 转换，参数调用时仍会发生整数提升；不能仅根据变量声明类型机械选择格式说明符。
+
+归档文件：
+- notes/17_练习2-1方法二_unsigned_short整数提升与代码审查_2026-12-18.md
+- code/20_unsigned_short_method2_user_submission/main.c（用户原始提交版，保留原格式问题供复习）
+- code/21_unsigned_short_method2_format_corrected/main.c（教师格式修订参考版）
+
+运行验证：修正后代码尚未收到用户本机运行反馈。当前只完成静态代码审查与题设条件下的逻辑推导。
+
+### 下一次精确接续点
+
+先让用户在本机运行 code/21_unsigned_short_method2_format_corrected/main.c，并反馈输出及是否有编译警告。若运行符合预期，再进入 unsigned int 方法二。不得提前将练习 2-1 方法二标记完成，也不得提前进入 2.3「常量」。
