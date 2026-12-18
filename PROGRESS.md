@@ -225,3 +225,14 @@ str[4] = 'E';
 ### 练习代码入口（2026-12-18）
 
 - 已新增用户练习代码 `code/17_exercise_2-1_limits_method1/main.c`：K&R 练习 2-1 方法一，使用 `<limits.h>` 打印 signed/unsigned char、short、int、long 范围。用户报告本机运行通过。该代码属于用户编写后修订，不是教师示范代码。方法二尚未完成。
+
+
+## 12. 2026-12-18 练习 2-1 方法二最新进度
+
+- 用户正确回答 8 位 unsigned char 从 1 连续乘 2，最终回绕为 0，while 条件失败并退出。
+- 用户提交当前尝试程序：使用 unsigned char x，从 1 倍增；每轮将 x 保存到 int temp；回绕后计算 temp * 2 - 1。
+- 在 unsigned char 为 8 位、int 可表示 0～255 的常见环境下，逻辑结果为 255。
+- 已指出 int 不保证能表示所有实现中 unsigned char 的全部值；若 unsigned char 比 int 更宽，temp=x 不能保证无损。当前程序未证明跨实现可移植。
+- 用户尚未报告方法二代码已编译运行；只做了静态逻辑分析。
+- 新档案：notes/15_练习2-1方法二学习档案_2026-12-18.md；当前尝试代码：code/18_exercise_2-1_calculate_method2_attempt/main.c。
+- 方法一已完成；方法二学习中；练习 2-1 整体未完成；2.3「常量」未开始。
