@@ -88,3 +88,8 @@ Windows 环境可使用已配置 GCC 的终端或 IDE。当前已知安装 VS Co
 ### 本次新增练习代码（2026-12-18）
 
 - K&R 练习 2-1 方法一（用户编写的 limits.h 宏范围查询程序）：[code/17_exercise_2-1_limits_method1/main.c](code/17_exercise_2-1_limits_method1/main.c)。方法一已由用户报告本机编译运行成功。方法二直接计算仍在学习中。
+
+
+## 练习 2-1 方法二更新（2026-12-18）
+
+用户已正确判断 8 位 unsigned char 倍增循环最终回绕为 0 并停止，并提交当前直接计算尝试代码。已新增详细学习档案 `notes/15_练习2-1方法二学习档案_2026-12-18.md` 和当前尝试代码 `code/18_exercise_2-1_calculate_method2_attempt/main.c`。当前代码只在明确的 8 位 unsigned char、int 足够宽等条件下进行分析；用户尚未报告运行结果，不是通用可移植解答。练习 2-1 整体仍在学习中。
