@@ -20,24 +20,23 @@ int main(void)
     printf("UINT_MAX  = %u\n", UINT_MAX);
 
     /*
-     * 只有当 int 能表示 unsigned short 的全部值时，
-     * x_short 才会提升为 int。
-     * 本例通过运行时范围条件避免把这一平台前提写成普遍保证。
+     * 只有 int 至少能表示 65536 时，
+     * 32768 * 2 才能保证在 int 中正常计算。
+     * 此时 int 也能表示 unsigned short 的全部值（其标准最低范围不低于 65535）。
      */
-    if ((unsigned long)USHRT_MAX <= (unsigned long)INT_MAX)
+    if (INT_MAX >= 65536L)
     {
         promoted_result = x_short * 2;
         converted_result = x_short * 2;
 
-        printf("int can represent all unsigned short values.\n");
+        printf("int can represent the intermediate result.\n");
         printf("x_short * 2 stored in int = %d\n", promoted_result);
         printf("x_short * 2 stored in unsigned short = %u\n",
                (unsigned int)converted_result);
     }
     else
     {
-        printf("int cannot represent all unsigned short values; ");
-        printf("integer promotion needs a different analysis.\n");
+        printf("int cannot represent 65536; skip this int-promotion example.\n");
     }
 
     /*
