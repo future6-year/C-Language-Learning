@@ -113,3 +113,23 @@ Windows 环境可使用已配置 GCC 的终端或 IDE。当前已知安装 VS Co
 方法二当前代码已更新为用户后来提交的 unsigned char temp 版本，并记录用户报告本机输出 255：[code/18_exercise_2-1_calculate_method2_attempt/main.c](code/18_exercise_2-1_calculate_method2_attempt/main.c)。该验证仅代表用户当前环境，不能据此声称程序适用于所有 C 实现。
 
 另新增教师示范代码：[code/19_unsigned_promotion_demo/main.c](code/19_unsigned_promotion_demo/main.c)，用于对照 unsigned short 的整数提升、赋值转换，以及 unsigned int 的无符号运算。它不是用户独立完成的练习。
+
+## 本轮更新（2026-12-18 晚间）
+
+### 2026-12-18 晚间续学：unsigned short 方法二
+
+本轮继续完成整数提升与赋值转换的代码阅读练习。用户正确回答了以下题目：
+- unsigned short 为 16 位、int 为 32 位时，x=40000，x*2 在 int 中计算为 80000；
+- 将表达式结果赋给 int，最终保存 80000；
+- 将表达式结果赋给 unsigned short，最终保存 14464；
+- 对 x=32768 的 16 位 unsigned short 倍增循环，赋值回绕后变为 0。
+
+用户提交 unsigned short 最大值计算程序。算法在题设 unsigned short 为 16 位、int 为 32 位时，逻辑上得到 65535。代码审查发现 printf("%u", result) 格式说明符与整数提升后的参数类型不匹配，已建议改为 %hu。用户尚未反馈修正后代码的本机运行结果。
+
+详细学习档案：[notes/17_练习2-1方法二_unsigned_short整数提升与代码审查_2026-12-18.md](notes/17_练习2-1方法二_unsigned_short整数提升与代码审查_2026-12-18.md)
+
+代码归档：
+- 用户原始提交：[code/20_unsigned_short_method2_user_submission/main.c](code/20_unsigned_short_method2_user_submission/main.c)
+- 教师格式修订参考版：[code/21_unsigned_short_method2_format_corrected/main.c](code/21_unsigned_short_method2_format_corrected/main.c)
+
+**当前状态：** unsigned char 阶段用户报告运行输出 255；unsigned short 阶段已提交、静态审查通过核心算法，但修正后运行待验证；练习 2-1 方法二整体未完成，2.3「常量」尚未开始。
