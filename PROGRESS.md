@@ -280,3 +280,48 @@ A. 2^30；B. 2^31；C. 2^32。
 - unsigned int 不会像低等级小整数类型那样提升为 int；与 int 运算时按通常算术转换规则处理。
 - 无符号整数运算结果按模 UINT_MAX+1（或对应类型的最大值加一）确定。只有在题设明确为 32 个值位时，才将模数写成 2^32。
 - 计算表达式的类型与赋值目标类型必须分开分析。
+
+## 2026-12-18 晚间最新检查点：unsigned short 方法二
+
+## 2026-12-18 晚间最新检查点：unsigned short 方法二
+
+### 本轮答题与代码成果
+
+用户正确完成以下代码阅读与计算题（均在题设 unsigned short=16 位、int=32 位时）：
+
+| 题目 | 用户回答 | 判定 |
+|---|---|---|
+| x=32768，unsigned short 倍增循环是否停止 | 赋值回绕为 0 后停止 | 正确 |
+| x*2 的运算类型 | int | 正确 |
+| 65536 赋给 unsigned short | 0 | 正确 |
+| x=40000，x*2 的计算结果 | int 中得到 80000 | 正确 |
+| 结果赋给 int y | 80000 | 正确 |
+| 结果赋给 unsigned short y | 14464 | 正确 |
+
+用户提交 unsigned short 方法二代码：循环中保存当前 x，倍增至回绕为 0，最后计算 result*2-1。题设 unsigned short 为 16 位、int 为 32 位时，循环结束 result=32768，最后计算 65535，算法核心逻辑正确。
+
+### 代码审查与验证状态
+
+- 用户原始提交代码使用 printf("%u", result)。
+- 在题设下 unsigned short 会提升为 int；%u 对应 unsigned int，格式与实际提升后的参数类型不匹配。
+- 已建议使用 printf("%hu", result)。
+- 用户尚未反馈修正后程序的本机运行结果。
+- 因此：原始代码已归档；教师格式修订参考版已归档；不得标记为运行验证通过。
+
+### 新增文件
+
+- 详细档案：notes/17_练习2-1方法二_unsigned_short整数提升与代码审查_2026-12-18.md
+- 用户原始代码：code/20_unsigned_short_method2_user_submission/main.c
+- 教师修订参考代码：code/21_unsigned_short_method2_format_corrected/main.c
+
+### 当前最新学习状态
+
+- unsigned char 方法二：用户报告本机输出 255；仅适用于该阶段题设/实现条件，不是通用算法。
+- unsigned short 方法二：算法核心在题设条件下正确，格式说明符已修正建议，修正后运行待用户反馈。
+- unsigned int 方法二：后续继续学习。
+- unsigned long 方法二：尚未完成。
+- signed 类型范围的安全直接计算：尚未完成。
+- K&R 练习 2-1 方法二整体：学习中，未完成。
+- 第二章 2.3「常量」：尚未开始。
+
+**下一步唯一入口：**先请用户运行 code/21_unsigned_short_method2_format_corrected/main.c，反馈输出与编译器情况；之后继续 unsigned int 的直接计算方法。
