@@ -133,3 +133,17 @@ Windows 环境可使用已配置 GCC 的终端或 IDE。当前已知安装 VS Co
 - 教师格式修订参考版：[code/21_unsigned_short_method2_format_corrected/main.c](code/21_unsigned_short_method2_format_corrected/main.c)
 
 **当前状态：** unsigned char 阶段用户报告运行输出 255；unsigned short 阶段已提交、静态审查通过核心算法，但修正后运行待验证；练习 2-1 方法二整体未完成，2.3「常量」尚未开始。
+
+
+## 练习 2-1 方法二续学更新（2026-12-18 晚间）
+
+本轮已完成 unsigned char、unsigned short、unsigned int、unsigned long 四种类型的阶段练习。用户分别报告本机输出 255、65535、4294967295、4294967295。unsigned short 修订版使用 %hu，用户报告输出 65535；unsigned int 使用 %u，unsigned long 使用 %lu。当前平台的 unsigned int 与 unsigned long 范围相同，不代表所有 C 实现都相同。
+
+已新增详细档案：[notes/18_练习2-1方法二_unsigned_int_unsigned_long与signed安全边界_2026-12-18.md](notes/18_练习2-1方法二_unsigned_int_unsigned_long与signed安全边界_2026-12-18.md)。
+
+新增代码：
+- [用户 unsigned int 程序](code/22_unsigned_int_method2_user_submission/main.c)
+- [用户 unsigned long 程序](code/23_unsigned_long_method2_user_submission/main.c)
+- [教师 signed char 安全翻倍示例](code/24_signed_char_safe_doubling_demo/main.c)
+
+当前开始学习 signed 类型范围的安全计算。用户尚未回答 signed char 检查题（x=32、SCHAR_MAX=127 时循环结束值），signed short/int/long 的通用安全算法未完成。**练习 2-1 方法二整体仍未完成，2.3「常量」尚未开始。**
