@@ -98,3 +98,18 @@ Windows 环境可使用已配置 GCC 的终端或 IDE。当前已知安装 VS Co
 
 - 方法二详细学习档案：[notes/15_练习2-1方法二学习档案_2026-12-18.md](notes/15_练习2-1方法二学习档案_2026-12-18.md)
 - 方法二用户当前尝试代码（未报告运行验证）：[code/18_exercise_2-1_calculate_method2_attempt/main.c](code/18_exercise_2-1_calculate_method2_attempt/main.c)
+
+
+## 练习 2-1 方法二续学更新（2026-12-18 晚间）
+
+本轮继续学习了无符号整数的倍增、整数提升、赋值转换和无符号回绕：
+- 用户在 16 位 unsigned short 的题设下，正确判断从 32768 倍增后，赋值回 unsigned short 得到 0。
+- 在 unsigned short 为 16 位、int 为 32 位的题设下，正确判断 unsigned short 参与乘法时提升为 int。
+- 正确判断将 65536 赋给 16 位 unsigned short 后结果为 0。
+- 之后开始迁移到 unsigned int；当前停留在 32 位 unsigned int 倍增循环的 temp 值判断题，尚未回答。
+
+新增复习档案：[notes/16_练习2-1方法二_整数提升与unsigned类型扩展学习档案_2026-12-18.md](notes/16_练习2-1方法二_整数提升与unsigned类型扩展学习档案_2026-12-18.md)
+
+方法二当前代码已更新为用户后来提交的 unsigned char temp 版本，并记录用户报告本机输出 255：[code/18_exercise_2-1_calculate_method2_attempt/main.c](code/18_exercise_2-1_calculate_method2_attempt/main.c)。该验证仅代表用户当前环境，不能据此声称程序适用于所有 C 实现。
+
+另新增教师示范代码：[code/19_unsigned_promotion_demo/main.c](code/19_unsigned_promotion_demo/main.c)，用于对照 unsigned short 的整数提升、赋值转换，以及 unsigned int 的无符号运算。它不是用户独立完成的练习。
