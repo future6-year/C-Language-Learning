@@ -274,3 +274,23 @@
 代码性质：用户独立提交的当前尝试版，已静态审查；用户尚未报告编译运行，不标记为运行验证通过。它不是适用于所有 C 实现的通用算法，也不能直接推广到 short/int/long。
 
 归档：`notes/15_练习2-1方法二学习档案_2026-12-18.md`；代码：`code/18_exercise_2-1_calculate_method2_attempt/main.c`。方法一已完成；方法二学习中；练习 2-1 整体未完成；2.3「常量」未开始。
+
+## 2026-12-18 晚间：练习 2-1 方法二——unsigned short 与 unsigned int
+
+本次围绕倍增循环继续练习，新增三个正确判断：
+1. 在 unsigned short 为 16 位的前提下，x=32768 时执行 x=x*2，赋值回 unsigned short 后得到 0，循环条件 x!=0 失败。
+2. 在 unsigned short 为 16 位、int 为 32 位的指定平台上，unsigned short 参与 x*2 时先提升为 int。
+3. 将乘法结果 65536 赋给 unsigned short result，赋值转换后得到 0。
+
+本次强调的分析顺序：
+- 先确定表达式中每个操作数的类型；
+- 判断是否发生整数提升；
+- 确定乘法实际使用的类型；
+- 计算表达式结果；
+- 最后分析赋值转换到目标类型后的结果。
+
+纠正容易形成的过度概括：不能说所有 unsigned short 都一定提升为 int；要看 int 能否表示 unsigned short 的全部值。unsigned int 也不能直接套用小整数类型提升规则。
+
+当前待答题：假设 unsigned int 有 32 个值位，执行 x 从 1 开始不断乘 2、直到 x 回绕为 0 的循环，循环结束时 temp 是 2^30、2^31 还是 2^32？用户尚未作答。
+
+方法二的 unsigned char 代码状态同时更新：用户将 temp 改为 unsigned char，报告本机输出 255。具体适用条件和不可移植性见 notes/16 与 code/18。
