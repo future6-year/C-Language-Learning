@@ -327,3 +327,28 @@
 ### 下一次精确接续点
 
 先让用户在本机运行 code/21_unsigned_short_method2_format_corrected/main.c，并反馈输出及是否有编译警告。若运行符合预期，再进入 unsigned int 方法二。不得提前将练习 2-1 方法二标记完成，也不得提前进入 2.3「常量」。
+
+
+## 2026-12-18 晚间续学：unsigned int、unsigned long 与 signed 安全边界
+
+### unsigned int
+用户正确回答 32 个值位时循环结束保存 2^31，且 result = temp*2-1 的结果为 2^32-1。随后独立提交完整程序，静态审查通过。用户报告本机输出 4294967295。运算类型为 unsigned int，按模 2^32 计算。
+
+### unsigned long
+用户独立提交将算法改为 unsigned long 的版本，输出使用 %lu。用户报告本机输出 4294967295。结合此前 limits.h 范围查询结果，当前环境 unsigned int 与 unsigned long 的范围相同；不能推广为所有 C 实现的规定。
+
+### signed 类型安全边界
+讲解 signed 整数运算超范围时不能依赖回绕，且不能用 signed overflow 探测最大值。进一步区分：
+- signed 表达式运算溢出：结果不可表示时属于未定义行为；
+- 把超范围整数值转换到有符号整数类型：结果为实现定义，或可能产生实现定义信号。
+
+对常见 8 位 signed char，讲解在翻倍前检查 x <= SCHAR_MAX/2。用户正确回答前一题：x=64 时 64 <= 63 不成立，循环应停止。当前新检查题尚未回答：x=32 开始时循环结束值及最后一次成功翻倍。
+
+### 新增归档
+- notes/18_练习2-1方法二_unsigned_int_unsigned_long与signed安全边界_2026-12-18.md
+- code/22_unsigned_int_method2_user_submission/main.c（用户独立提交）
+- code/23_unsigned_long_method2_user_submission/main.c（用户独立提交）
+- code/24_signed_char_safe_doubling_demo/main.c（教师示范）
+
+### 运行验证与进度边界
+unsigned int 和 unsigned long 的输出由用户报告；signed char 教师示范代码尚无运行反馈。unsigned 四种类型阶段练习完成，但 signed short/int/long 的安全算法仍未完成，因此 K&R 练习 2-1 方法二整体仍在学习中，2.3「常量」尚未开始。
