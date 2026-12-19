@@ -102,28 +102,23 @@
 
 已学习整数提升、通常算术转换、表达式结果与赋值转换、unsigned 模运算、printf 格式说明符。低于 int 等级的整数类型根据 int 能否表示其全部值提升为 int 或 unsigned int；unsigned int 本身不按整数提升规则转为 int。
 
-### 方法二 signed 阶段
+### 方法二 signed 阶段（2026-12-19 更新）
 - 不得用 signed overflow 探测上限。
 - signed 算术溢出与超范围有符号整数转换是不同规则。
-- 已初步学习 signed char 的 x <= SCHAR_MAX/2 翻倍前判断。
-- 教师示范代码：code/24_signed_char_safe_doubling_demo/main.c；尚无用户运行反馈。
-- signed short/int/long 的安全计算尚未完成。
+- signed char：用户正确回答 x=32、SCHAR_MAX=127 时循环结束 x=64，最后成功翻倍 32→64。
+- signed short：题设 SHRT_MAX=32767、int 可表示 32768，用户正确回答循环结束 x=16384，最后成功翻倍 8192→16384，SHRT_MAX/2=16383。
+- signed int：题设 INT_MAX=2147483647，用户正确计算 x=1073741824，使用 x+(x-1) 得到 2147483647，并说明中间值均在 int 范围内。
+- signed short 的 x*2-1 与 x+(x-1) 比较题用户判断正确；在题设下通常整数提升至 int，两种方式均得到 32767 且安全。
+- signed long：已基于用户本机 LONG_MAX=2147483647 讲解相似思路，但尚未独立编写或运行。
+- unsigned short 提升/赋值转换检查通过：题设 16 位 unsigned short、32 位 int，x=32768，乘法中间值 65536，赋值回 unsigned short 为 0。已明确区分 unsigned 模算术和赋值转换。
+- 教师示范 code/24 尚无用户运行反馈。完整 signed 程序整合、平台前提核验和用户独立代码仍未完成。
 
-## 7. 下一次精确接续题
+## 7. 最近学习记录与接续
 
-题设：
+2026-12-19 已通过 signed char、signed short、signed int 边界问答，以及 unsigned short 整数提升/赋值转换检查。详细阶段记录见：
+`notes/19_练习2-1方法二_signed安全计算阶段档案_2026-12-19.md`
 
-    signed char x = 32;
-    /* SCHAR_MAX = 127 */
-    while (x <= SCHAR_MAX / 2) {
-        x = x * 2;
-    }
-
-请用户回答：
-1. 循环结束时 x 是多少？
-2. 最后一次成功翻倍从多少变成多少？
-
-推导为：32 翻倍到 64；下一轮 64 <= 63 不成立，最终 x 为 64。必须等待用户独立作答，再记录理解检查通过。
+下一步：不重复已答对的检查题，继续核验 signed 类型直接计算算法的类型和边界前提，处理 signed long，并推进练习 2-1 方法二 signed 程序整合与静态审查。
 
 ## 8. 环境信息
 
