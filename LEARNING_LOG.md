@@ -214,3 +214,12 @@
 - 新增详细档案 `notes/34_第二章2.9后半至第三章3.2完整学习档案与仓库纠错_2026-12-21.md`。
 - 新增教师参考代码 `code/34_ch2_bit_operations_teacher_reference/bit_operations.c` 和 `code/35_ch2_expression_control_teacher_reference/main.c`。均非用户独立提交；本次未声称编译或运行。
 - README、PROGRESS、知识地图同步更新；当前接续位置为第三章 3.2 检查题待批改。
+
+
+## 2026-12-21：GitHub 仓库二次全面核查与教材对照
+
+- 读取 GitHub 默认分支递归文件树，确认 README、PROGRESS、LEARNING_LOG、知识地图、notes/33、notes/34 及 code/33—35 等关键文件存在。
+- 对照用户上传的《C程序设计语言》第二版中文版 PDF 目录与第 2 章 2.9—2.12、练习 2-10、第三章目录及 3.3 内容检索结果。
+- 发现知识地图顶部范围和接续信息过时；README/PROGRESS 中存在 Markdown 字面量换行符问题；对练习状态、ASCII-only 字符转换前提作进一步澄清。
+- 新增 `notes/35_仓库二次全面核查与教材对照修订_2026-12-21.md`，记录核查范围、教材对照、错误与遗漏、状态和后续规则。
+- 本轮核查并不等于全仓库所有 C 文件均已逐一编译；没有实际执行的代码不记录为编译/运行通过。
