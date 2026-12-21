@@ -177,3 +177,15 @@
 - 新增教师参考代码：`code/30_type_conversion_integrated_analysis_reference/main.c`。不是用户独立提交；未声称已编译或运行。
 - README、PROGRESS、知识地图同步更新。
 - 当前状态：2.7 学习中。教材 atoi/rand 示例复核、练习 2-3 htoi(s) 和全节综合检查待完成；不提前进入 2.8。
+
+
+## 2026-12-21｜第 2 章 2.7「类型转换」全节完成
+
+- 完成教材示例复核：atoi、rand/srand。
+- 完成 K&R 练习 2-3 htoi(s)：用户独立提交原始代码，完成静态审查；识别出前缀判断应移至循环之前，以及非法字符路径下 digit 未赋值的问题。
+- 保存用户原始代码 `code/31_exercise_2-3_htoi_user_submission/htoi.c`，并另存教师修订参考 `code/32_exercise_2-3_htoi_corrected_reference/htoi.c`。两份代码均未声称已编译或运行。
+- 完成 2.7 综合测试：92/100，通过。题目覆盖隐式/显式转换、整数提升、通常算术转换、signed/unsigned 比较、赋值转换、函数参数转换、除法转换、atoi、htoi 代码审查、rand/srand。
+- 重点纠错：float 转 double 不会恢复先前精度损失；未初始化自动局部变量不能假定为 0；rand 示例中限制 0～32767 的是 `% 32768`，不是 cast。
+- 再次明确 signed/unsigned 混合比较必须按位宽和范围分析：32 位 long 无法表示 32 位 unsigned int 全部值，因此 `-1L < 1U` 两侧转换为 unsigned long，结果为 0。此前误讲已在档案中更正。
+- 新增完整学习档案 `notes/31_第二章2.7类型转换完整学习档案_2026-12-21.md`。
+- 下一步进入第 2 章 2.8「自增运算符与自减运算符」。
