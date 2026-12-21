@@ -164,3 +164,16 @@
 - 发现练习 2-1 signed 计算仅有算法和用户本机运行结果记录，未找到可确认的原始完整代码。新增 `code/29_exercise_2-1_signed_range_reconstructed_reference/main.c`，明确标记为重建参考版，不冒充用户原始代码，未编译运行。
 - 新增核查报告 `notes/25_仓库完整性核查与补档记录_2026-12-20.md`。
 - 修订 README、PROGRESS、知识地图的接续位置、代码入口和格式问题。
+
+
+## 2026-12-21：第 2 章 2.7「类型转换」第二轮与综合代码分析
+
+- 继续按 K&R 第二版中文版第 2 章 2.7 学习整数提升、通常算术转换、signed/unsigned 混合运算、赋值转换、函数实参转换和显式转换位置。
+- 第二轮理解检查 7/7 正确。覆盖 char 在表达式中的整数提升、unsigned char 在 int 能表示全部值时提升为 int、int 与 float 混合运算、浮点表达式赋给 int、16 位 int/32 位 long 的 signed/unsigned 对照、默认实参提升和赋值转换。
+- 本轮四道综合代码分析题全部正确，14/14。覆盖整数除法与浮点除法、cast 位置、signed/unsigned 混合比较、原变量类型和值不变。
+- **必须保留的教学纠错：** 在题设 int/unsigned int/long/unsigned long 均为 32 位时，`-1L < 1U` 中 long 不能表示 unsigned int 的全部值，两个操作数都转换为 unsigned long，比较结果为 0。此前讲解曾错误称 1U 转换为 long，现已纠正。K&R 原文的对照示例假设 int 16 位、long 32 位，故教材例子的结果不能直接套用到本题。
+- 用户在综合分析题中给出的四题结论全部正确；第三题的“转换为 u”补充精确为 unsigned long。
+- 新增详细档案：`notes/26_第二章2.7类型转换第二轮与综合代码分析档案_2026-12-21.md`。
+- 新增教师参考代码：`code/30_type_conversion_integrated_analysis_reference/main.c`。不是用户独立提交；未声称已编译或运行。
+- README、PROGRESS、知识地图同步更新。
+- 当前状态：2.7 学习中。教材 atoi/rand 示例复核、练习 2-3 htoi(s) 和全节综合检查待完成；不提前进入 2.8。
