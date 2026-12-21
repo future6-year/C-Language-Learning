@@ -1,6 +1,8 @@
 /* K&R Exercise 2-6: setbits
  * Teacher-assisted reference based on the learner's submitted core approach.
  * Not reported as compiled or run.
+ * Preconditions: 0 < n < unsigned width; p >= n - 1; p is below
+ * the highest valid unsigned bit index. All shifts must be in range.
  */
 unsigned setbits(unsigned x, int p, int n, unsigned y)
 {
