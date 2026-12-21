@@ -24,11 +24,9 @@ static int masked_bits_are_zero(unsigned x, unsigned mask)
     return (x & mask) == 0U;
 }
 
-/* Exercise 2-10 idea: conditional expression replacing if-else.
- * Assumes the execution character set has the basic Latin letters
- * in the required contiguous ranges, as guaranteed for A-Z and a-z.
+/* K&R Exercise 2-10 is intentionally not implemented here.
+ * The book's preceding lower() example is explicitly ASCII-only.
+ * Do not assume English alphabetic code points are contiguous in every
+ * C execution character set; the C guarantee of consecutive codes applies
+ * to the decimal digits, not generally to A-Z/a-z.
  */
-int lower_conditional(int c)
-{
-    return (c >= 'A' && c <= 'Z') ? c + ('a' - 'A') : c;
-}
