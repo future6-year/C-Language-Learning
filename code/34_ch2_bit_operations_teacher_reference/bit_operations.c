@@ -27,7 +27,8 @@ int bitcount_clear_lowest_one(unsigned x)
 }
 
 /* Exercise 2-7: invert n bits beginning at bit position p.
- * Preconditions: n > 0, p >= n - 1, and n/p are within unsigned width.
+ * Preconditions: 0 < n < unsigned width; p >= n - 1; and p is below
+ * the highest valid bit index. Thus both shifts are strictly in range.
  */
 unsigned invert(unsigned x, int p, int n)
 {
