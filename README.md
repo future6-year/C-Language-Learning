@@ -125,3 +125,16 @@ C 语言系统学习仓库，包含教材笔记、学习进度、逐次日志、
 - 教材 `lower` 示例标注 ASCII only，不能将英文字母连续编码误说成 C 标准保证。
 - 详细核查记录见 [notes/35](notes/35_仓库二次全面核查与教材对照修订_2026-12-21.md)。
 - 本轮未对所有历史 C 文件逐一编译，不能宣称全仓库编译通过。
+
+
+## 教材对照核查与重点例题/练习（2026-12-22）
+
+- [第一至第三章教材逐节核查、遗漏补全与重点例题练习清单](notes/37_第一至第三章教材逐节核查与例题练习补全_2026-12-22.md)
+- 第三章重点例题代码：
+  - [二分查找（已修正上界更新）](code/36_ch3_binary_search_corrected/main.c)
+  - [atoi、Shell 排序、reverse](code/37_ch3_atoi_shellsort_reverse/main.c)
+  - [安全处理 INT_MIN 的 itoa](code/38_ch3_itoa_safe/main.c)
+  - [trim 与 break](code/39_ch3_trim_break_continue/main.c)
+  - [goto 跳出嵌套循环](code/40_ch3_goto_nested_search/main.c)
+
+核查说明：本轮按用户上传的 K&R 第二版中文版 PDF 核对第一至第三章。练习状态区分已记录、待完成、状态未确认；未把“学过小节”误记成“完成全部章末练习”。新增代码属于教材例题重编/安全修订参考，不冒充用户独立作业。
